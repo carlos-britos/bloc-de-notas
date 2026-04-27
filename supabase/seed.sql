@@ -1,0 +1,2 @@
+-- Seed data: datos iniciales para desarrollo local.
+-- Ejecutar con: supabase db reset
