@@ -114,7 +114,7 @@ describe('Register', () => {
       target: { value: 'new@test.com' },
     })
     fireEvent.change(screen.getByLabelText('Contrasena'), {
-      target: { value: 'password123' },
+      target: { value: 'Password123' },
     })
     fireEvent.click(screen.getByRole('button', { name: 'Crear cuenta' }))
 
@@ -135,7 +135,7 @@ describe('Register', () => {
       target: { value: 'existing@test.com' },
     })
     fireEvent.change(screen.getByLabelText('Contrasena'), {
-      target: { value: 'password123' },
+      target: { value: 'Password123' },
     })
     fireEvent.click(screen.getByRole('button', { name: 'Crear cuenta' }))
 

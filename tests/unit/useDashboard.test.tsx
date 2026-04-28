@@ -37,7 +37,7 @@ describe('useDashboard', () => {
       makeNote({ id: 'c', position: 1, title: 'Tercera' }),
     ]
 
-    const { result } = renderHook(() => useDashboard(notes))
+    const { result } = renderHook(() => useDashboard(notes, 'test-user-id'))
 
     expect(result.current.orderedNotes.map((n) => n.id)).toEqual(['a', 'c', 'b'])
   })
@@ -45,14 +45,14 @@ describe('useDashboard', () => {
   it('genera noteIds a partir de las notas ordenadas', () => {
     const notes = [makeNote({ id: 'x', position: 1 }), makeNote({ id: 'y', position: 0 })]
 
-    const { result } = renderHook(() => useDashboard(notes))
+    const { result } = renderHook(() => useDashboard(notes, 'test-user-id'))
 
     expect(result.current.noteIds).toEqual(['y', 'x'])
   })
 
   it('activeNote es null cuando no hay drag activo', () => {
     const notes = [makeNote()]
-    const { result } = renderHook(() => useDashboard(notes))
+    const { result } = renderHook(() => useDashboard(notes, 'test-user-id'))
 
     expect(result.current.activeNote).toBeNull()
     expect(result.current.activeId).toBeNull()
@@ -60,7 +60,7 @@ describe('useDashboard', () => {
 
   it('handleDragStart establece activeId', () => {
     const notes = [makeNote({ id: 'note-1' })]
-    const { result } = renderHook(() => useDashboard(notes))
+    const { result } = renderHook(() => useDashboard(notes, 'test-user-id'))
 
     act(() => {
       result.current.handleDragStart({
@@ -74,7 +74,7 @@ describe('useDashboard', () => {
 
   it('handleDragCancel resetea activeId', () => {
     const notes = [makeNote({ id: 'note-1' })]
-    const { result } = renderHook(() => useDashboard(notes))
+    const { result } = renderHook(() => useDashboard(notes, 'test-user-id'))
 
     act(() => {
       result.current.handleDragStart({
@@ -99,7 +99,7 @@ describe('useDashboard', () => {
       makeNote({ id: 'c', position: 2 }),
     ]
 
-    const { result } = renderHook(() => useDashboard(notes))
+    const { result } = renderHook(() => useDashboard(notes, 'test-user-id'))
 
     act(() => {
       result.current.handleDragEnd({
@@ -110,7 +110,7 @@ describe('useDashboard', () => {
 
     // a se movió después de c: [b, c, a]
     expect(result.current.orderedNotes.map((n) => n.id)).toEqual(['b', 'c', 'a'])
-    expect(updateNotePositions).toHaveBeenCalledWith([
+    expect(updateNotePositions).toHaveBeenCalledWith('test-user-id', [
       { id: 'b', position: 0 },
       { id: 'c', position: 1 },
       { id: 'a', position: 2 },
@@ -119,7 +119,7 @@ describe('useDashboard', () => {
 
   it('handleDragEnd no hace nada si over es null', () => {
     const notes = [makeNote({ id: 'a', position: 0 })]
-    const { result } = renderHook(() => useDashboard(notes))
+    const { result } = renderHook(() => useDashboard(notes, 'test-user-id'))
 
     const orderBefore = result.current.orderedNotes.map((n) => n.id)
 
@@ -135,7 +135,7 @@ describe('useDashboard', () => {
 
   it('handleDragEnd no hace nada si se suelta sobre si mismo', () => {
     const notes = [makeNote({ id: 'a', position: 0 }), makeNote({ id: 'b', position: 1 })]
-    const { result } = renderHook(() => useDashboard(notes))
+    const { result } = renderHook(() => useDashboard(notes, 'test-user-id'))
 
     act(() => {
       result.current.handleDragEnd({
@@ -150,7 +150,7 @@ describe('useDashboard', () => {
   it('refleja notas eliminadas del hook padre', () => {
     const initialNotes = [makeNote({ id: 'a', position: 0 }), makeNote({ id: 'b', position: 1 })]
 
-    const { result, rerender } = renderHook(({ notes }) => useDashboard(notes), {
+    const { result, rerender } = renderHook(({ notes }) => useDashboard(notes, 'test-user-id'), {
       initialProps: { notes: initialNotes },
     })
 
@@ -166,7 +166,7 @@ describe('useDashboard', () => {
   it('agrega notas nuevas del hook padre', () => {
     const initialNotes = [makeNote({ id: 'a', position: 0 })]
 
-    const { result, rerender } = renderHook(({ notes }) => useDashboard(notes), {
+    const { result, rerender } = renderHook(({ notes }) => useDashboard(notes, 'test-user-id'), {
       initialProps: { notes: initialNotes },
     })
 

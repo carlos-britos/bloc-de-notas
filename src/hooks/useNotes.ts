@@ -20,7 +20,7 @@ export function useNotes() {
     let cancelled = false
 
     notesApi
-      .fetchNotes()
+      .fetchNotes(user.id)
       .then((data) => {
         if (!cancelled) {
           setNotes(data)
@@ -45,7 +45,7 @@ export function useNotes() {
     setLoading(true)
     setError(null)
     try {
-      const data = await notesApi.fetchNotes()
+      const data = await notesApi.fetchNotes(user.id)
       setNotes(data)
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Error al cargar notas')
@@ -71,27 +71,35 @@ export function useNotes() {
     [user]
   )
 
-  const updateNote = useCallback(async (id: string, updates: NoteUpdate) => {
-    setError(null)
-    try {
-      const updated = await notesApi.updateNote(id, updates)
-      setNotes((prev) => prev.map((n) => (n.id === id ? updated : n)))
-      return updated
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Error al actualizar nota')
-      return null
-    }
-  }, [])
+  const updateNote = useCallback(
+    async (id: string, updates: NoteUpdate) => {
+      if (!user) return null
+      setError(null)
+      try {
+        const updated = await notesApi.updateNote(id, user.id, updates)
+        setNotes((prev) => prev.map((n) => (n.id === id ? updated : n)))
+        return updated
+      } catch (err) {
+        setError(err instanceof Error ? err.message : 'Error al actualizar nota')
+        return null
+      }
+    },
+    [user]
+  )
 
-  const deleteNote = useCallback(async (id: string) => {
-    setError(null)
-    try {
-      await notesApi.deleteNote(id)
-      setNotes((prev) => prev.filter((n) => n.id !== id))
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Error al eliminar nota')
-    }
-  }, [])
+  const deleteNote = useCallback(
+    async (id: string) => {
+      if (!user) return
+      setError(null)
+      try {
+        await notesApi.deleteNote(id, user.id)
+        setNotes((prev) => prev.filter((n) => n.id !== id))
+      } catch (err) {
+        setError(err instanceof Error ? err.message : 'Error al eliminar nota')
+      }
+    },
+    [user]
+  )
 
   return { notes, loading, error, createNote, updateNote, deleteNote, refetch }
 }

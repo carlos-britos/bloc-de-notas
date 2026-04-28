@@ -20,9 +20,21 @@ export default function Register() {
     return <Navigate to="/" replace />
   }
 
+  function validatePassword(pwd: string): string | null {
+    if (pwd.length < 8) return 'La contraseña debe tener al menos 8 caracteres'
+    if (!/[A-Z]/.test(pwd)) return 'Debe incluir al menos una mayúscula'
+    if (!/[0-9]/.test(pwd)) return 'Debe incluir al menos un número'
+    return null
+  }
+
   async function handleSubmit(e: FormEvent) {
     e.preventDefault()
     setError(null)
+    const passwordError = validatePassword(password)
+    if (passwordError) {
+      setError(passwordError)
+      return
+    }
     setSubmitting(true)
 
     const { error: signUpError, needsConfirmation } = await signUp(email, password)
@@ -85,10 +97,10 @@ export default function Register() {
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="Minimo 6 caracteres"
+              placeholder="Mínimo 8 caracteres, una mayúscula y un número"
               required
               autoComplete="new-password"
-              minLength={6}
+              minLength={8}
             />
           </div>
 

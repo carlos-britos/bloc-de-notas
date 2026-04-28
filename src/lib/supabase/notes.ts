@@ -3,10 +3,11 @@ import type { Note, NoteInsert, NoteUpdate } from '@/types'
 import type { JSONContent } from '@tiptap/react'
 import type { Json } from './json'
 
-export async function fetchNotes(): Promise<Note[]> {
+export async function fetchNotes(userId: string): Promise<Note[]> {
   const { data, error } = await supabase
     .from('notes')
     .select('*')
+    .eq('user_id', userId)
     .order('position', { ascending: true })
 
   if (error) throw error
@@ -14,33 +15,17 @@ export async function fetchNotes(): Promise<Note[]> {
 }
 
 export async function createNote(userId: string, input: NoteInsert): Promise<Note> {
-  // Calcular posición: max(position) + 1
-  const { data: maxRow } = await supabase
-    .from('notes')
-    .select('position')
-    .eq('user_id', userId)
-    .order('position', { ascending: false })
-    .limit(1)
-    .single()
-
-  const nextPosition = maxRow ? maxRow.position + 1 : 0
-
-  const { data, error } = await supabase
-    .from('notes')
-    .insert({
-      user_id: userId,
-      title: input.title,
-      content: input.content as unknown as Json,
-      position: nextPosition,
-    })
-    .select()
-    .single()
+  const { data, error } = await supabase.rpc('create_note_with_position', {
+    p_user_id: userId,
+    p_title: input.title,
+    p_content: input.content as unknown as Json,
+  })
 
   if (error) throw error
   return data as Note
 }
 
-export async function updateNote(id: string, updates: NoteUpdate): Promise<Note> {
+export async function updateNote(id: string, userId: string, updates: NoteUpdate): Promise<Note> {
   const payload: { updated_at: string; title?: string; content?: Json } = {
     updated_at: new Date().toISOString(),
   }
@@ -51,6 +36,7 @@ export async function updateNote(id: string, updates: NoteUpdate): Promise<Note>
     .from('notes')
     .update(payload)
     .eq('id', id)
+    .eq('user_id', userId)
     .select()
     .single()
 
@@ -59,18 +45,19 @@ export async function updateNote(id: string, updates: NoteUpdate): Promise<Note>
 }
 
 export async function updateNotePositions(
+  userId: string,
   updates: Array<{ id: string; position: number }>
 ): Promise<void> {
   const promises = updates.map(({ id, position }) =>
-    supabase.from('notes').update({ position }).eq('id', id)
+    supabase.from('notes').update({ position }).eq('id', id).eq('user_id', userId)
   )
   const results = await Promise.all(promises)
   const firstError = results.find((r) => r.error)
   if (firstError?.error) throw firstError.error
 }
 
-export async function deleteNote(id: string): Promise<void> {
-  const { error } = await supabase.from('notes').delete().eq('id', id)
+export async function deleteNote(id: string, userId: string): Promise<void> {
+  const { error } = await supabase.from('notes').delete().eq('id', id).eq('user_id', userId)
   if (error) throw error
 }
 

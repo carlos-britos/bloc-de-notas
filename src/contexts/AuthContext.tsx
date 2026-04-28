@@ -47,13 +47,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const signIn = useCallback(async (email: string, password: string) => {
     const { error } = await supabaseSignIn(email, password)
-    return { error: error ? new Error(error.message) : null }
+    return { error: error ? new Error('Email o contraseña incorrectos') : null }
   }, [])
 
   const signUp = useCallback(async (email: string, password: string) => {
     const { data, error } = await supabaseSignUp(email, password)
     if (error) {
-      return { error: new Error(error.message), needsConfirmation: false }
+      return {
+        error: new Error('No se pudo crear la cuenta. Verifica los datos e intenta de nuevo.'),
+        needsConfirmation: false,
+      }
     }
     // Si el usuario fue creado pero no tiene sesión, necesita confirmar email
     const needsConfirmation = !!data.user && !data.session

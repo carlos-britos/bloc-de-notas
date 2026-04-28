@@ -14,7 +14,7 @@ export default function Dashboard() {
   const { user, signOut } = useAuth()
   const { notes, loading, error, createNote, updateNote, deleteNote } = useNotes()
   const { orderedNotes, noteIds, activeNote, handleDragStart, handleDragEnd, handleDragCancel } =
-    useDashboard(notes)
+    useDashboard(notes, user?.id ?? '')
   const [editingNote, setEditingNote] = useState<Note | null>(null)
 
   const handleNewNote = async () => {

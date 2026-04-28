@@ -73,7 +73,16 @@ export interface Database {
       }
     }
     Views: Record<string, never>
-    Functions: Record<string, never>
+    Functions: {
+      create_note_with_position: {
+        Args: {
+          p_user_id: string
+          p_title: string
+          p_content: Json
+        }
+        Returns: Database['public']['Tables']['notes']['Row']
+      }
+    }
     Enums: Record<string, never>
     CompositeTypes: Record<string, never>
   }

@@ -4,7 +4,7 @@ import type { DragStartEvent, DragEndEvent } from '@dnd-kit/core'
 import type { Note } from '@/types'
 import * as notesApi from '@/lib/supabase/notes'
 
-export function useDashboard(notes: Note[]) {
+export function useDashboard(notes: Note[], userId: string) {
   const [orderedNotes, setOrderedNotes] = useState<Note[]>([])
   const [activeId, setActiveId] = useState<string | null>(null)
   const prevNotesRef = useRef<Note[]>([])
@@ -61,29 +61,32 @@ export function useDashboard(notes: Note[]) {
     setActiveId(String(event.active.id))
   }, [])
 
-  const handleDragEnd = useCallback((event: DragEndEvent) => {
-    setActiveId(null)
+  const handleDragEnd = useCallback(
+    (event: DragEndEvent) => {
+      setActiveId(null)
 
-    const { active, over } = event
-    if (!over || active.id === over.id) return
+      const { active, over } = event
+      if (!over || active.id === over.id) return
 
-    setOrderedNotes((prev) => {
-      const oldIndex = prev.findIndex((n) => n.id === active.id)
-      const newIndex = prev.findIndex((n) => n.id === over.id)
-      if (oldIndex === -1 || newIndex === -1) return prev
+      setOrderedNotes((prev) => {
+        const oldIndex = prev.findIndex((n) => n.id === active.id)
+        const newIndex = prev.findIndex((n) => n.id === over.id)
+        if (oldIndex === -1 || newIndex === -1) return prev
 
-      const reordered = arrayMove(prev, oldIndex, newIndex)
+        const reordered = arrayMove(prev, oldIndex, newIndex)
 
-      // Persistir en background
-      const positionUpdates = reordered.map((note, index) => ({
-        id: note.id,
-        position: index,
-      }))
-      notesApi.updateNotePositions(positionUpdates).catch(console.error)
+        // Persistir en background
+        const positionUpdates = reordered.map((note, index) => ({
+          id: note.id,
+          position: index,
+        }))
+        notesApi.updateNotePositions(userId, positionUpdates).catch(console.error)
 
-      return reordered
-    })
-  }, [])
+        return reordered
+      })
+    },
+    [userId]
+  )
 
   const handleDragCancel = useCallback(() => {
     setActiveId(null)
