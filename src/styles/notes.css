@@ -1,0 +1,405 @@
+/* ── Toolbar del dashboard ── */
+.notes-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 1.5rem;
+}
+
+.notes-new-btn {
+  padding: 0.625rem 1.25rem;
+  background-color: #3b82f6;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.notes-new-btn:hover {
+  background-color: #2563eb;
+}
+
+/* ── Estados vacío / loading / error ── */
+.notes-empty {
+  text-align: center;
+  color: #999;
+  padding: 3rem 1rem;
+}
+
+.notes-empty p {
+  margin: 0.25rem 0;
+}
+
+.notes-loading {
+  text-align: center;
+  color: #666;
+  padding: 2rem;
+}
+
+.notes-error {
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #dc2626;
+  padding: 0.625rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  margin-bottom: 1rem;
+}
+
+/* ── Masonry Grid ── */
+.masonry-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--masonry-columns, 3), 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.masonry-column {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* ── Sortable wrapper ── */
+.sortable-note-wrapper {
+  touch-action: none;
+}
+
+.sortable-note-wrapper.is-dragging .note-card {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+/* ── Drag Overlay ── */
+.drag-overlay-card {
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+  transform: rotate(2deg) scale(1.03);
+  cursor: grabbing;
+}
+
+/* ── Note Card ── */
+.note-card {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.07);
+  padding: 1.25rem;
+  cursor: pointer;
+  transition:
+    box-shadow 0.15s,
+    transform 0.15s;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.note-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+.note-card-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.note-card-preview {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: #666;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.note-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 0.5rem;
+  border-top: 1px solid #f0f0f0;
+}
+
+.note-card-date {
+  font-size: 0.75rem;
+  color: #999;
+}
+
+.note-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.note-card-confirm {
+  font-size: 0.75rem;
+  color: #dc2626;
+  font-weight: 500;
+}
+
+.note-card-btn {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  background: #fff;
+  cursor: pointer;
+  color: #333;
+  transition: background-color 0.15s;
+}
+
+.note-card-btn:hover {
+  background-color: #f5f5f5;
+}
+
+.note-card-btn.danger {
+  color: #dc2626;
+  border-color: #fecaca;
+}
+
+.note-card-btn.danger:hover {
+  background-color: #fef2f2;
+}
+
+/* ── Modal ── */
+.note-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 1rem;
+}
+
+.note-modal {
+  background: #fff;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 800px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+}
+
+/* ── Note Editor ── */
+.note-editor {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+  gap: 1rem;
+}
+
+.note-editor-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.note-editor-title {
+  flex: 1;
+  font-size: 1.25rem;
+  font-weight: 600;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 0.5rem 0;
+  outline: none;
+  color: #1a1a1a;
+  background: transparent;
+  transition: border-color 0.15s;
+}
+
+.note-editor-title:focus {
+  border-bottom-color: #3b82f6;
+}
+
+.note-editor-title::placeholder {
+  color: #bbb;
+}
+
+.note-editor-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.note-editor-saving {
+  font-size: 0.75rem;
+  color: #999;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+.note-editor-confirm-text {
+  font-size: 0.8125rem;
+  color: #dc2626;
+  font-weight: 500;
+}
+
+.note-editor-btn {
+  padding: 0.375rem 0.75rem;
+  font-size: 0.8125rem;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+  color: #333;
+  transition: background-color 0.15s;
+}
+
+.note-editor-btn:hover {
+  background-color: #f5f5f5;
+}
+
+.note-editor-btn.danger {
+  color: #dc2626;
+  border-color: #fecaca;
+}
+
+.note-editor-btn.danger:hover {
+  background-color: #fef2f2;
+}
+
+/* ── Toolbar del editor ── */
+.note-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  padding: 0.5rem;
+  background: #f9fafb;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+}
+
+.toolbar-btn {
+  padding: 0.375rem 0.625rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+  color: #555;
+  transition:
+    background-color 0.1s,
+    color 0.1s;
+}
+
+.toolbar-btn:hover {
+  background-color: #e5e7eb;
+  color: #1a1a1a;
+}
+
+.toolbar-btn.active {
+  background-color: #3b82f6;
+  color: #fff;
+}
+
+.toolbar-separator {
+  width: 1px;
+  background: #d1d5db;
+  margin: 0.25rem 0.25rem;
+  align-self: stretch;
+}
+
+/* ── Contenido del editor (Tiptap) ── */
+.note-editor-content {
+  min-height: 300px;
+}
+
+.note-editor-content .tiptap {
+  min-height: 300px;
+  padding: 0.75rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  outline: none;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: #1a1a1a;
+}
+
+.note-editor-content .tiptap:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.note-editor-content .tiptap p {
+  margin: 0 0 0.5rem;
+}
+
+.note-editor-content .tiptap h1 {
+  font-size: 1.5rem;
+  margin: 1rem 0 0.5rem;
+}
+
+.note-editor-content .tiptap h2 {
+  font-size: 1.25rem;
+  margin: 0.75rem 0 0.375rem;
+}
+
+.note-editor-content .tiptap h3 {
+  font-size: 1.1rem;
+  margin: 0.5rem 0 0.25rem;
+}
+
+.note-editor-content .tiptap ul,
+.note-editor-content .tiptap ol {
+  padding-left: 1.5rem;
+  margin: 0.5rem 0;
+}
+
+.note-editor-content .tiptap blockquote {
+  border-left: 3px solid #3b82f6;
+  margin: 0.5rem 0;
+  padding-left: 1rem;
+  color: #555;
+}
+
+.note-editor-content .tiptap pre {
+  background: #1e1e1e;
+  color: #d4d4d4;
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  font-family: 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
+  font-size: 0.875rem;
+  overflow-x: auto;
+  margin: 0.5rem 0;
+}
+
+.note-editor-content .tiptap code {
+  background: #f1f5f9;
+  padding: 0.125rem 0.375rem;
+  border-radius: 3px;
+  font-size: 0.875rem;
+  font-family: 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
+}
+
+.note-editor-content .tiptap pre code {
+  background: none;
+  padding: 0;
+}
+
+.note-editor-content .tiptap hr {
+  border: none;
+  border-top: 2px solid #e5e7eb;
+  margin: 1rem 0;
+}

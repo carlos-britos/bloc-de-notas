@@ -1,4 +1,80 @@
-// Tipos autogenerados por Supabase CLI.
-// Ejecutar: pnpm db:types
+// Tipos de la base de datos Supabase.
+// Generados manualmente en base al schema SQL.
+// Regenerar con: pnpm db:types
 
-export type Database = Record<string, never>
+import type { Json } from './json'
+
+export type { Json }
+
+export interface Database {
+  public: {
+    Tables: {
+      notes: {
+        Row: {
+          id: string
+          user_id: string
+          title: string
+          content: Json
+          position: number
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          user_id: string
+          title?: string
+          content?: Json
+          position?: number
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          user_id?: string
+          title?: string
+          content?: Json
+          position?: number
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'notes_user_id_fkey'
+            columns: ['user_id']
+            isOneToOne: false
+            referencedRelation: 'users'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      profiles: {
+        Row: {
+          id: string
+          email: string | null
+          display_name: string | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id: string
+          email?: string | null
+          display_name?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          email?: string | null
+          display_name?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+    }
+    Views: Record<string, never>
+    Functions: Record<string, never>
+    Enums: Record<string, never>
+    CompositeTypes: Record<string, never>
+  }
+}

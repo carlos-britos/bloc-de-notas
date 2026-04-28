@@ -3,3 +3,6 @@ dist
 .env
 .env.local
 *.local
+SESION-2026-04-27.md
+tsconfig.tsbuildinfo
+CLAUDE.md
