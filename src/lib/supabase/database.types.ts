@@ -82,6 +82,12 @@ export interface Database {
         }
         Returns: Database['public']['Tables']['notes']['Row']
       }
+      update_note_positions: {
+        Args: {
+          p_updates: Json
+        }
+        Returns: undefined
+      }
     }
     Enums: Record<string, never>
     CompositeTypes: Record<string, never>

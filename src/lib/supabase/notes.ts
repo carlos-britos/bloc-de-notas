@@ -45,15 +45,13 @@ export async function updateNote(id: string, userId: string, updates: NoteUpdate
 }
 
 export async function updateNotePositions(
-  userId: string,
+  _userId: string,
   updates: Array<{ id: string; position: number }>
 ): Promise<void> {
-  const promises = updates.map(({ id, position }) =>
-    supabase.from('notes').update({ position }).eq('id', id).eq('user_id', userId)
-  )
-  const results = await Promise.all(promises)
-  const firstError = results.find((r) => r.error)
-  if (firstError?.error) throw firstError.error
+  const { error } = await supabase.rpc('update_note_positions', {
+    p_updates: updates,
+  })
+  if (error) throw error
 }
 
 export async function deleteNote(id: string, userId: string): Promise<void> {

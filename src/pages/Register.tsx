@@ -11,6 +11,8 @@ export default function Register() {
   const [error, setError] = useState<string | null>(null)
   const [success, setSuccess] = useState(false)
   const [submitting, setSubmitting] = useState(false)
+  const [failedAttempts, setFailedAttempts] = useState(0)
+  const [cooldown, setCooldown] = useState(false)
 
   if (loading) {
     return <div className="auth-loading">Cargando...</div>
@@ -40,8 +42,16 @@ export default function Register() {
     const { error: signUpError, needsConfirmation } = await signUp(email, password)
 
     if (signUpError) {
-      setError(signUpError.message)
+      const attempts = failedAttempts + 1
+      setFailedAttempts(attempts)
+      setError(
+        attempts >= 5
+          ? 'Demasiados intentos fallidos. Espera un momento antes de reintentar.'
+          : signUpError.message
+      )
       setSubmitting(false)
+      setCooldown(true)
+      setTimeout(() => setCooldown(false), 3000)
       return
     }
 
@@ -104,8 +114,8 @@ export default function Register() {
             />
           </div>
 
-          <button type="submit" className="auth-submit" disabled={submitting}>
-            {submitting ? 'Creando cuenta...' : 'Crear cuenta'}
+          <button type="submit" className="auth-submit" disabled={submitting || cooldown}>
+            {submitting ? 'Creando cuenta...' : cooldown ? 'Espera...' : 'Crear cuenta'}
           </button>
         </form>
 

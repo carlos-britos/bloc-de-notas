@@ -10,6 +10,8 @@ export default function Login() {
   const [password, setPassword] = useState('')
   const [error, setError] = useState<string | null>(null)
   const [submitting, setSubmitting] = useState(false)
+  const [failedAttempts, setFailedAttempts] = useState(0)
+  const [cooldown, setCooldown] = useState(false)
 
   if (loading) {
     return <div className="auth-loading">Cargando...</div>
@@ -27,8 +29,16 @@ export default function Login() {
     const { error: signInError } = await signIn(email, password)
 
     if (signInError) {
-      setError(signInError.message)
+      const attempts = failedAttempts + 1
+      setFailedAttempts(attempts)
+      setError(
+        attempts >= 5
+          ? 'Demasiados intentos fallidos. Espera un momento antes de reintentar.'
+          : signInError.message
+      )
       setSubmitting(false)
+      setCooldown(true)
+      setTimeout(() => setCooldown(false), 3000)
     }
   }
 
@@ -68,8 +78,8 @@ export default function Login() {
             />
           </div>
 
-          <button type="submit" className="auth-submit" disabled={submitting}>
-            {submitting ? 'Ingresando...' : 'Ingresar'}
+          <button type="submit" className="auth-submit" disabled={submitting || cooldown}>
+            {submitting ? 'Ingresando...' : cooldown ? 'Espera...' : 'Ingresar'}
           </button>
         </form>
 
